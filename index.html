@@ -112,7 +112,7 @@ header.klein{box-shadow:0 2px 16px rgba(36,8,107,.08)}
 
 /* ---------- Productsectie op sfeerfoto ---------- */
 .sfeer{position:relative;padding:3.5rem 0 4rem;isolation:isolate}
-.sfeer::before{content:"";position:absolute;inset:0;z-index:-2;background:url("img/breien-koffie.jpg") center/cover}
+.sfeer::before{content:"";position:absolute;inset:0;z-index:-2;background:url("breien-koffie.jpg") center/cover}
 .sfeer::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(253,241,214,.55);backdrop-filter:blur(3px)}
 .pillen{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
 .pil{background:var(--cream);color:var(--navy);font-weight:600;padding:.5rem 1.2rem;border-radius:999px;border:1.5px solid transparent;transition:.2s}
@@ -335,7 +335,7 @@ footer a:hover{color:var(--cream)}
 
 <header id="header">
   <div class="wrap top">
-    <a class="logo" href="#"><img src="img/logo.png" alt="">Het Wolnestje</a>
+    <a class="logo" href="#"><img src="logo.png" alt="">Het Wolnestje</a>
     <form class="zoek" onsubmit="event.preventDefault();zoek(this.q.value)">
       <input name="q" placeholder="Zoek snel een product…" aria-label="Zoeken">
       <button aria-label="Zoek"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
@@ -361,7 +361,7 @@ footer a:hover{color:var(--cream)}
             <li><a href="#assortiment" onclick="openCat('garens','effect')">Tweed &amp; effectgaren</a></li>
             <li><a href="#assortiment" onclick="openCat('garens','vilt')">Viltwol</a></li>
             <li><a href="#assortiment" onclick="openCat('garens','baby')">Babygaren</a></li></ul></div>
-          <figure><img src="img/schap.jpg" alt=""><figcaption>Alle garens ›</figcaption></figure>
+          <figure><img src="schap.jpg" alt=""><figcaption>Alle garens ›</figcaption></figure>
         </div></li>
       <li><a href="#assortiment" onclick="openCat('naalden')">Breinaalden</a>
         <div class="mega">
@@ -371,7 +371,7 @@ footer a:hover{color:var(--cream)}
             <li><a href="#assortiment" onclick="openCat('naalden','rond')">Rondbreinaalden</a></li>
             <li><a href="#assortiment" onclick="openCat('naalden','kortrond')">Korte rondbreinaalden</a></li>
             <li><a href="#assortiment" onclick="openCat('naalden','sets')">Verwisselbare sets &amp; kabels</a></li></ul></div>
-          <figure><img src="img/naalden-zalm.jpg" alt=""><figcaption>Alle breinaalden ›</figcaption></figure>
+          <figure><img src="naalden-zalm.jpg" alt=""><figcaption>Alle breinaalden ›</figcaption></figure>
         </div></li>
       <li><a href="#assortiment" onclick="openCat('benodigdheden','accessoires')">Accessoires</a></li>
       <li><a href="#assortiment" onclick="openCat('benodigdheden','pakketten')">Breipakketten</a></li>
@@ -398,16 +398,16 @@ footer a:hover{color:var(--cream)}
   <!-- Banners: 2 groot + 4 klein, foto's wisselen rustig -->
   <div class="wrap banners">
     <a class="banner groot wissel reveal" href="#producten">
-      <img class="aan" src="img/bollen-kleur.jpg" alt=""><img src="img/sokkengaren.jpg" alt=""><img src="img/schap.jpg" alt="">
+      <img class="aan" src="bollen-kleur.jpg" alt=""><img src="sokkengaren.jpg" alt=""><img src="schap.jpg" alt="">
       <span>Nieuwe<br>herfstkleuren</span>
     </a>
     <a class="banner groot wissel reveal" href="#producten">
-      <img class="aan" src="img/breien-koffie.jpg" alt=""><img src="img/kabel-roze.jpg" alt=""><img src="img/naturel.jpg" alt="">
+      <img class="aan" src="breien-koffie.jpg" alt=""><img src="kabel-roze.jpg" alt=""><img src="naturel.jpg" alt="">
       <span>Samen breien<br>we de winter door</span>
     </a>
     <a class="banner patroon zigzag reveal" href="#producten" onclick="kies('wol')"><span>Wol</span></a>
     <a class="banner wissel reveal" href="#producten" onclick="kies('haken')">
-      <img class="aan" src="img/knuffels.jpg" alt=""><img src="img/roze-haak.jpg" alt="">
+      <img class="aan" src="knuffels.jpg" alt=""><img src="roze-haak.jpg" alt="">
       <span>Haken</span>
     </a>
     <a class="banner patroon ruit reveal" href="#producten" onclick="kies('naalden')"><span>Naalden</span></a>
@@ -439,12 +439,12 @@ footer a:hover{color:var(--cream)}
     <div class="wrap">
       <div class="kop reveal"><h2>Shop per categorie</h2><a href="#assortiment" onclick="openCat('alles')">Bekijk alles</a></div>
       <div class="cats">
-        <a class="cat reveal" href="#assortiment" onclick="openCat('garens','wol')"><div><img src="img/paars-bollen.jpg" alt=""></div><span>Wol</span></a>
-        <a class="cat reveal" href="#assortiment" onclick="openCat('garens','sokken')"><div><img src="img/sokkengaren.jpg" alt=""></div><span>Sokkenwol</span></a>
-        <a class="cat reveal" href="#assortiment" onclick="openCat('garens','chunky')"><div><img src="img/xxl-grijs.jpg" alt=""></div><span>Chunky &amp; XXL</span></a>
-        <a class="cat reveal" href="#assortiment" onclick="openCat('garens','verloop')"><div><img src="img/regenboog.jpg" alt=""></div><span>Kleurverloop &amp; cakes</span></a>
-        <a class="cat reveal" href="#assortiment" onclick="openCat('naalden')"><div><img src="img/naalden-zalm.jpg" alt=""></div><span>Breinaalden</span></a>
-        <a class="cat reveal" href="#assortiment" onclick="openCat('benodigdheden','pakketten')"><div><img src="img/breien-koffie.jpg" alt=""></div><span>Breipakketten</span></a>
+        <a class="cat reveal" href="#assortiment" onclick="openCat('garens','wol')"><div><img src="paars-bollen.jpg" alt=""></div><span>Wol</span></a>
+        <a class="cat reveal" href="#assortiment" onclick="openCat('garens','sokken')"><div><img src="sokkengaren.jpg" alt=""></div><span>Sokkenwol</span></a>
+        <a class="cat reveal" href="#assortiment" onclick="openCat('garens','chunky')"><div><img src="xxl-grijs.jpg" alt=""></div><span>Chunky &amp; XXL</span></a>
+        <a class="cat reveal" href="#assortiment" onclick="openCat('garens','verloop')"><div><img src="regenboog.jpg" alt=""></div><span>Kleurverloop &amp; cakes</span></a>
+        <a class="cat reveal" href="#assortiment" onclick="openCat('naalden')"><div><img src="naalden-zalm.jpg" alt=""></div><span>Breinaalden</span></a>
+        <a class="cat reveal" href="#assortiment" onclick="openCat('benodigdheden','pakketten')"><div><img src="breien-koffie.jpg" alt=""></div><span>Breipakketten</span></a>
       </div>
     </div>
   </section>
@@ -503,7 +503,7 @@ footer a:hover{color:var(--cream)}
           <a class="knop knop-cream" href="#producten">Bekijk alle wol ›</a>
         </div>
         <div class="verhaal-foto wissel">
-          <img class="aan" src="img/schapen.jpg" alt="Schapen in de wei"><img src="img/alpacas.jpg" alt="Alpaca's">
+          <img class="aan" src="schapen.jpg" alt="Schapen in de wei"><img src="alpacas.jpg" alt="Alpaca's">
         </div>
       </div>
     </div>
@@ -525,12 +525,12 @@ footer a:hover{color:var(--cream)}
     <div class="wrap">
       <div class="kop reveal"><h2>Inspiratie</h2><a href="#">Deel jouw creatie #hetwolnestje</a></div>
       <div class="inspiratie reveal">
-        <figure><img src="img/baby.jpg" alt=""><figcaption>Gehaakte babycocon</figcaption></figure>
-        <figure><img src="img/kabel-blauw.jpg" alt=""><figcaption>Kabelsteek</figcaption></figure>
-        <figure><img src="img/bol-oranje.jpg" alt=""><figcaption>XXL-wol</figcaption></figure>
-        <figure><img src="img/knuffels.jpg" alt=""><figcaption>Amigurumi-knuffels</figcaption></figure>
-        <figure><img src="img/gemeleerd.jpg" alt=""><figcaption>Kleurverloop</figcaption></figure>
-        <figure><img src="img/grof-grijs.jpg" alt=""><figcaption>Grof gebreide plaid</figcaption></figure>
+        <figure><img src="baby.jpg" alt=""><figcaption>Gehaakte babycocon</figcaption></figure>
+        <figure><img src="kabel-blauw.jpg" alt=""><figcaption>Kabelsteek</figcaption></figure>
+        <figure><img src="bol-oranje.jpg" alt=""><figcaption>XXL-wol</figcaption></figure>
+        <figure><img src="knuffels.jpg" alt=""><figcaption>Amigurumi-knuffels</figcaption></figure>
+        <figure><img src="gemeleerd.jpg" alt=""><figcaption>Kleurverloop</figcaption></figure>
+        <figure><img src="grof-grijs.jpg" alt=""><figcaption>Grof gebreide plaid</figcaption></figure>
       </div>
     </div>
   </section>
@@ -544,7 +544,7 @@ footer a:hover{color:var(--cream)}
         <div class="tijden" id="tijden"></div>
         <p><b>Verlengde Oosterdiep WZ 51</b><br>7884 RK Barger-Compascuum<br><a href="tel:+31611862204">06 1186 2204</a> · <a href="mailto:Hetwolnestje@gmail.com">Hetwolnestje@gmail.com</a></p>
       </div>
-      <div class="winkel-foto reveal"><img src="img/schap.jpg" alt="Wol in de winkel"></div>
+      <div class="winkel-foto reveal"><img src="schap.jpg" alt="Wol in de winkel"></div>
     </div>
   </section>
 
@@ -627,7 +627,7 @@ function kaart(x, i){
   return `<article class="kaart" data-i="${i}">
     <div class="foto"><div class="labels">${labels.join('')}</div>
       <button class="hart" aria-label="Op verlanglijst">♡</button>
-      <img src="img/${x.img[0]}.jpg" alt="${x.n}" loading="lazy"><img src="img/${x.img[1]}.jpg" alt="" loading="lazy"></div>
+      <img src="${x.img[0]}.jpg" alt="${x.n}" loading="lazy"><img src="${x.img[1]}.jpg" alt="" loading="lazy"></div>
     <div class="info"><span class="merk">${x.m}</span><h3>${x.n}</h3>${stalen}
       <div class="prijsrij">${prijs}<button class="mand" aria-label="In winkelmand" ${x.st===0?'disabled':''}>+</button></div></div>
   </article>`;
@@ -880,7 +880,7 @@ function kaartA(x, i){
   if (x.st === 0) labels.push('<span class="label uit">Uitverkocht</span>');
   else if (x.st <= 5) labels.push(`<span class="label op">Nog ${x.st} op voorraad</span>`);
   const prijs = x.s ? `<span class="prijs korting"><del>${euro(x.p)}</del>${euro(x.s)}</span>` : `<span class="prijs">${euro(x.p)}</span>`;
-  const fotos = x.img ? `<img src="img/${x.img[0]}.jpg" alt="${x.n}" loading="lazy"><img src="img/${x.img[1]}.jpg" alt="" loading="lazy">`
+  const fotos = x.img ? `<img src="${x.img[0]}.jpg" alt="${x.n}" loading="lazy"><img src="${x.img[1]}.jpg" alt="" loading="lazy">`
                       : `<img src="${icoon(x.icon[0], x.icon[1])}" alt="${x.n}">`;
   const meta = [x.dikte, x.nd ? `naald ${mm(x.nd[0])}${x.nd[1] !== x.nd[0] ? '–' + mm(x.nd[1]) : ''} mm` : '', x.gr].filter(Boolean).join(' · ');
   const kleuren = x.k ? `<div class="kleurkeuze">${x.k.map((c,j) => `<button class="${j===0?'gekozen':''}" style="--k:${c[0]}" data-naam="${c[1]}" aria-label="${c[1]}" title="${c[1]}"></button>`).join('')}</div><span class="kleurnaam">Kleur: ${x.k[0][1]}</span>` : '';
