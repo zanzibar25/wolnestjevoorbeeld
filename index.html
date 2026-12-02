@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Het Wolnestje – proefversie 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   PROEFVERSIE 2 – rustige groothandel-stijl (indigo, wit, crème)
+   Alle kleuren en het lettertype pas je hier aan
+   ========================================================= */
+:root{
+  --navy:   #24086B;   /* hoofdkleur: diep indigo */
+  --navy2:  #3A1D8E;
+  --cream:  #FDF1D6;   /* lichtgele accentkleur */
+  --bg:     #FFFFFF;
+  --soft:   #F6F4FA;   /* lichte achtergrond voor blokken */
+  --ink:    #1B1530;
+  --muted:  #6B6680;
+  --line:   #E6E2EE;
+  --berry:  #D2335C;
+  --green:  #0F4D3A;
+  --teal:   #1E8C8C;
+  --coral:  #F07858;
+  --mustard:#F2B33D;
+  --radius: 18px;
+  --font:   'Figtree', system-ui, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.5;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-weight:700;line-height:1.15;color:var(--navy)}
+.proef{position:fixed;left:12px;bottom:12px;z-index:90;background:var(--navy);color:#fff;font-size:.8rem;font-weight:700;padding:.45em .9em;border-radius:999px;opacity:.9}
+
+/* ---------- Bovenbalk ---------- */
+.topbalk{background:var(--navy);color:#fff;font-size:.88rem;font-weight:600}
+.topbalk .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0}
+.topbalk span::before{content:"✿";margin-right:.5rem;opacity:.8}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:50;background:#fff;transition:box-shadow .3s}
+header.klein{box-shadow:0 2px 16px rgba(36,8,107,.08)}
+.top{display:flex;align-items:center;gap:2rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:.6rem;color:var(--navy);font-weight:800;font-size:1.55rem;letter-spacing:-.01em}
+.logo img{width:52px;height:52px;border-radius:50%}
+.zoek{flex:1;max-width:600px;margin-inline:auto;display:flex;align-items:center;border:1.5px solid var(--navy);border-radius:999px;padding:0 .4rem 0 1.1rem}
+.zoek input{flex:1;border:0;padding:.7rem 0;font:inherit;outline:none;background:transparent}
+.zoek button{width:38px;height:38px;display:grid;place-items:center;color:var(--navy)}
+.iconen{display:flex;gap:.6rem}
+.icoon{position:relative;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--navy);transition:background .2s}
+.icoon:hover{background:var(--cream)}
+.icoon svg{width:20px;height:20px}
+.teller{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--berry);color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center}
+.teller.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.5)}}
+
+/* ---------- Menu ---------- */
+.menu>ul{display:flex;gap:.4rem;list-style:none;flex-wrap:wrap}
+.menu>ul>li{position:relative}
+.menu>ul>li>a{display:block;padding:1rem 1rem;color:var(--navy);font-weight:500;font-size:1.05rem}
+.menu>ul>li>a:hover{text-decoration:underline;text-underline-offset:6px}
+.menu .sale>a{color:var(--berry);font-weight:700}
+.mega{position:absolute;left:0;top:100%;min-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;padding:1.4rem;background:#fff;border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 18px 40px rgba(36,8,107,.12);opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
+.menu li:hover>.mega,.menu li:focus-within>.mega{opacity:1;visibility:visible;transform:none}
+.mega h4{color:var(--navy);margin-bottom:.5rem}
+.mega ul{list-style:none}
+.mega li a{display:block;padding:.3rem 0;color:var(--muted)}
+.mega li a:hover{color:var(--navy)}
+.mega figure{border-radius:14px;overflow:hidden;position:relative}
+.mega figure img{height:100%;object-fit:cover}
+.mega figcaption{position:absolute;left:1rem;bottom:.8rem;color:#fff;font-weight:700;font-size:1.2rem;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+
+/* ---------- Mededelingsbalk (crème) ---------- */
+.mededeling{background:var(--cream);color:var(--navy);text-align:center;font-size:.92rem;padding:.7rem 1rem}
+.mededeling b{font-weight:700}
+.mededeling .bol{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2FB36B;margin-right:.4rem;vertical-align:middle}
+.mededeling .bol.dicht{background:var(--berry)}
+
+/* ---------- Intro met wisselende woorden ---------- */
+.intro{padding:2.6rem 0 1.4rem}
+.titelrij{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.titelrij h1{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.woorden{list-style:none;border-left:3px solid var(--navy);padding-left:1.1rem;display:grid;gap:.15rem}
+.woorden li{font-weight:700;font-size:1.05rem;color:var(--navy);opacity:.22;transition:opacity .4s,transform .4s}
+.woorden li.aan{opacity:1;transform:translateX(5px)}
+
+/* ---------- Banners ---------- */
+.banners{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-bottom:3.5rem}
+.banner{position:relative;border-radius:var(--radius);overflow:hidden;min-height:220px;isolation:isolate;display:flex;align-items:flex-end;padding:1.6rem 2rem;color:#fff}
+.banner.groot{grid-column:span 2;min-height:310px}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1.5s ease-in-out}
+.banner img.aan{opacity:1}
+.banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgba(20,8,50,.55))}
+.banner.patroon::after{display:none}
+.banner span{font-size:clamp(1.4rem,2.6vw,2.6rem);font-weight:600;line-height:1.1;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.banner:not(.groot) span{font-size:1.25rem}
+.banner span::after{content:" ›";font-weight:400}
+.banner:hover span{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+/* grafische patroontegels */
+.zigzag{background-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='40'%3E%3Cpath d='M0 30 L14 12 L28 30 L42 12 L56 30' fill='none' stroke='%23FDF1D6' stroke-width='7'/%3E%3C/svg%3E")}
+.ruit{background-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M10 0 V60 M0 22 H60 M40 0 V60 M0 48 H60' stroke='%23FDF1D6' stroke-width='6' fill='none'/%3E%3C/svg%3E")}
+.golf{background-color:var(--berry);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30'%3E%3Cpath d='M0 15 Q15 0 30 15 T60 15' fill='none' stroke='%23FDF1D6' stroke-width='5'/%3E%3C/svg%3E")}
+.patroon span{background:var(--cream);color:var(--navy);padding:.3rem .9rem;border-radius:999px;text-shadow:none;font-size:1.05rem!important;font-weight:700}
+
+/* ---------- Productsectie op sfeerfoto ---------- */
+.sfeer{position:relative;padding:3.5rem 0 4rem;isolation:isolate}
+.sfeer::before{content:"";position:absolute;inset:0;z-index:-2;background:url("img/breien-koffie.jpg") center/cover}
+.sfeer::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(253,241,214,.55);backdrop-filter:blur(3px)}
+.pillen{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.pil{background:var(--cream);color:var(--navy);font-weight:600;padding:.5rem 1.2rem;border-radius:999px;border:1.5px solid transparent;transition:.2s}
+.pil:hover{border-color:var(--navy)}
+.pil.actief{background:var(--navy);color:#fff}
+.rij-kop{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.rij-kop h2{font-size:1.6rem}
+.pijlen{display:flex;gap:.5rem}
+.pijl{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--navy);font-size:1.3rem;display:grid;place-items:center;border:1px solid var(--line);transition:.2s}
+.pijl:hover{background:var(--navy);color:#fff}
+.carrousel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:.6rem;scrollbar-width:thin}
+.carrousel::-webkit-scrollbar{height:6px}
+.carrousel::-webkit-scrollbar-thumb{background:var(--navy);border-radius:9px}
+
+/* Productkaart */
+.kaart{flex:0 0 232px;scroll-snap-align:start;background:#fff;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:box-shadow .25s,transform .25s}
+.kaart:hover{box-shadow:0 14px 30px rgba(36,8,107,.12);transform:translateY(-3px)}
+.foto{position:relative;aspect-ratio:1;overflow:hidden;background:var(--soft)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.foto img+img{opacity:0}
+.kaart:hover .foto img+img{opacity:1}
+.labels{position:absolute;top:.7rem;left:.7rem;display:flex;flex-direction:column;gap:.3rem;z-index:2}
+.label{font-size:.72rem;font-weight:700;padding:.2em .65em;border-radius:6px;color:#fff;background:var(--navy);width:max-content}
+.label.sale{background:var(--berry)}
+.label.op{background:var(--cream);color:var(--navy)}
+.label.uit{background:var(--muted)}
+.hart{position:absolute;top:.55rem;right:.55rem;z-index:2;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center}
+.hart.aan{color:var(--berry);animation:bump .4s}
+.info{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.merk{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.info h3{font-size:.98rem;font-weight:600;color:var(--ink)}
+.stalen{display:flex;align-items:center;gap:.3rem;margin-top:.15rem}
+.stalen i{width:20px;height:20px;border-radius:5px;background:var(--k);border:1px solid rgba(0,0,0,.12)}
+.stalen small{font-size:.75rem;color:var(--muted);font-weight:600;margin-left:.2rem}
+.prijsrij{margin-top:auto;padding-top:.5rem;display:flex;align-items:center;justify-content:space-between}
+.prijs{font-weight:800;font-size:1.15rem;color:var(--navy)}
+.prijs del{font-size:.82rem;color:var(--muted);font-weight:500;margin-right:.3rem}
+.prijs.korting{color:var(--berry)}
+.mand{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font-size:1.2rem;display:grid;place-items:center;transition:background .2s}
+.mand:hover{background:var(--berry)}
+.mand:disabled{background:#cfcbd8;cursor:not-allowed}
+.leeg{padding:2rem;font-weight:600;color:var(--navy);background:#fff;border-radius:var(--radius)}
+
+/* ---------- Secties ---------- */
+section.blok{padding:4rem 0}
+.kop{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.kop h2{font-size:clamp(1.6rem,2.8vw,2.2rem)}
+.kop p{color:var(--muted)}
+.kop a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* Categorieën */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat{display:flex;flex-direction:column;gap:.6rem;font-weight:600;color:var(--navy)}
+.cat div{border-radius:var(--radius);overflow:hidden;aspect-ratio:1;background:var(--soft)}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:hover img{transform:scale(1.06)}
+.cat:hover span{text-decoration:underline;text-underline-offset:4px}
+
+/* Shop op kleur */
+.kleuren{background:var(--soft);border-radius:var(--radius);padding:2rem}
+.swatches{display:flex;flex-wrap:wrap;gap:.8rem}
+.swatch{display:flex;align-items:center;gap:.55rem;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.35rem 1rem .35rem .35rem;font-weight:600;color:var(--navy);transition:.2s}
+.swatch i{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+.swatch:hover{border-color:var(--navy)}
+.swatch.actief{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* Verhaal */
+.verhaal{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--radius);overflow:hidden;background:var(--navy);color:#fff}
+.verhaal-tekst{padding:3rem;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.verhaal-tekst h2{color:#fff;font-size:2.2rem}
+.verhaal-tekst p{opacity:.9}
+.stappen{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.stap{border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:.9rem;font-size:.92rem}
+.stap b{display:block;font-size:1.5rem;color:var(--cream)}
+.verhaal-foto{position:relative;min-height:380px}
+.verhaal-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s}
+.verhaal-foto img.aan{opacity:1}
+.knop{display:inline-flex;align-items:center;gap:.4rem;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;width:max-content;transition:.2s}
+.knop-cream{background:var(--cream);color:var(--navy)}
+.knop-cream:hover{background:#fff}
+.knop-navy{background:var(--navy);color:#fff}
+.knop-navy:hover{background:var(--navy2)}
+
+/* Merken */
+.merken{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.merken a{border:1px solid var(--line);border-radius:12px;height:76px;display:grid;place-items:center;text-align:center;font-weight:800;color:var(--navy);font-size:.95rem;padding:.4rem;transition:.2s}
+.merken a:hover{background:var(--cream);border-color:var(--cream)}
+
+/* Inspiratie */
+.inspiratie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;grid-auto-flow:dense;gap:16px}
+.inspiratie figure{border-radius:var(--radius);overflow:hidden;position:relative}
+.inspiratie figure:nth-child(1){grid-row:span 2}
+.inspiratie figure:nth-child(4){grid-column:span 2}
+.inspiratie img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.inspiratie figure:hover img{transform:scale(1.05)}
+.inspiratie figcaption{position:absolute;left:.8rem;bottom:.8rem;background:#fff;color:var(--navy);font-weight:600;font-size:.85rem;padding:.3rem .7rem;border-radius:999px}
+
+/* Winkel */
+.winkel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.winkel-kaart{background:var(--cream);border-radius:var(--radius);padding:2.4rem;color:var(--navy)}
+.winkel-kaart h2{margin-bottom:.4rem}
+.tijden{display:grid;grid-template-columns:auto auto;gap:.3rem 2.5rem;margin:1.2rem 0;width:max-content;max-width:100%}
+.tijden span:nth-child(even){text-align:right;font-weight:600}
+.tijden .vandaag{font-weight:800;color:var(--berry)}
+.winkel-foto{border-radius:var(--radius);overflow:hidden;min-height:320px}
+.winkel-foto img{width:100%;height:100%;object-fit:cover}
+
+/* Nieuwsbrief */
+.brief{background:var(--soft);border-radius:var(--radius);padding:2.4rem;display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;align-items:center}
+.brief form{display:flex;gap:.6rem;flex-wrap:wrap}
+.brief input{flex:1 1 200px;padding:.85rem 1.1rem;border-radius:999px;border:1.5px solid var(--line);font:inherit;background:#fff}
+.brief input:focus{outline:none;border-color:var(--navy)}
+
+/* Footer */
+footer{background:var(--navy);color:#E4DDF5;margin-top:3rem;padding:3.5rem 0 2rem}
+.voet{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer h4{color:#fff;margin-bottom:.7rem}
+footer ul{list-style:none;display:grid;gap:.35rem}
+footer a:hover{color:var(--cream)}
+.onder{border-top:1px solid rgba(255,255,255,.15);margin-top:2.5rem;padding-top:1.2rem;font-size:.85rem;opacity:.75}
+
+/* Melding + vliegend bolletje */
+.toast{position:fixed;right:20px;bottom:20px;z-index:100;background:var(--navy);color:#fff;padding:.9rem 1.2rem;border-radius:14px;font-weight:600;box-shadow:0 10px 30px rgba(36,8,107,.25);transform:translateY(160%);transition:transform .35s}
+.toast.zien{transform:none}
+.vlieg{position:fixed;z-index:120;width:30px;height:30px;border-radius:50%;pointer-events:none;background:var(--k);box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .8s cubic-bezier(.5,-.3,.7,1),opacity .8s}
+
+/* Verschijnen bij scrollen (rustig) */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.zicht{opacity:1;transform:none}
+
+/* ---------- Assortiment met filters ---------- */
+.shop{display:grid;grid-template-columns:265px 1fr;gap:28px;align-items:start}
+.zijbalk{position:sticky;top:150px;max-height:calc(100vh - 170px);overflow:auto;padding-right:6px;display:grid;gap:1rem;scrollbar-width:thin}
+.zijbalk h3{font-size:1rem;margin-bottom:.5rem}
+.catnav{list-style:none;display:grid;gap:.1rem}
+.catnav button{width:100%;text-align:left;padding:.4rem .7rem;border-radius:8px;font-weight:600;color:var(--navy)}
+.catnav button:hover{background:var(--soft)}
+.catnav button.actief{background:var(--navy);color:#fff}
+.catnav ul{list-style:none;margin:.15rem 0 .4rem .7rem;border-left:2px solid var(--line);padding-left:.4rem;display:grid}
+.catnav ul button{font-weight:500;font-size:.93rem;padding:.3rem .6rem}
+.filtergroep{border-top:1px solid var(--line);padding-top:.9rem}
+.filtergroep summary{font-weight:700;color:var(--navy);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.filtergroep summary::-webkit-details-marker{display:none}
+.filtergroep summary::after{content:"+";font-weight:400}
+.filtergroep[open] summary::after{content:"–"}
+.opties{display:grid;gap:.1rem;margin-top:.6rem}
+.optie{display:flex;align-items:center;gap:.55rem;font-size:.93rem;padding:.2rem 0;cursor:pointer}
+.optie input{width:17px;height:17px;accent-color:var(--navy);flex:none}
+.optie em{font-style:normal;color:var(--muted);font-size:.78rem}
+.optie small{margin-left:auto;color:var(--muted);font-size:.8rem}
+.optie i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:none}
+.optie.nul{opacity:.4}
+.shopbalk{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.shopbalk select{font:inherit;padding:.55rem 1rem;border-radius:999px;border:1.5px solid var(--line);color:var(--navy);background:#fff}
+.aantal{color:var(--muted)}
+.aantal b{color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.chip{background:var(--cream);color:var(--navy);font-weight:600;font-size:.85rem;padding:.3rem .8rem;border-radius:999px}
+.chip::after{content:"  ×"}
+.chip.wis{background:none;text-decoration:underline}
+.chip.wis::after{content:""}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}
+.shopgrid .kaart{flex:none}
+.shopgrid .leeg{grid-column:1/-1}
+.meta{font-size:.8rem;color:var(--muted)}
+.kleurkeuze{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.15rem}
+.kleurkeuze button{width:22px;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.15);background:var(--k)}
+.kleurkeuze button.gekozen{outline:2px solid var(--navy);outline-offset:2px}
+.kleurnaam{font-size:.8rem;color:var(--navy);font-weight:600}
+.keuze{font:inherit;font-size:.85rem;padding:.35rem .5rem;border-radius:8px;border:1px solid var(--line);color:var(--navy);background:#fff;width:100%;margin-top:.15rem}
+.keuze.fout{border-color:var(--berry);box-shadow:0 0 0 2px rgba(210,51,92,.2)}
+.filterknop{display:none}
+
+/* Kleinere schermen */
+@media (max-width:1000px){
+  .shop{grid-template-columns:1fr}
+  .zijbalk{position:static;max-height:none;display:none;background:var(--soft);padding:1rem;border-radius:var(--radius)}
+  .zijbalk.open{display:grid}
+  .filterknop{display:inline-flex}
+  .banners{grid-template-columns:repeat(2,1fr)}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .merken{grid-template-columns:repeat(4,1fr)}
+  .verhaal,.winkel,.brief{grid-template-columns:1fr}
+  .inspiratie{grid-template-columns:repeat(2,1fr)}
+  .voet{grid-template-columns:1fr 1fr}
+  .mega{display:none}
+  .topbalk span:nth-child(3){display:none}
+}
+@media (max-width:640px){
+  .topbalk .wrap{justify-content:center}
+  .topbalk span:nth-child(2){display:none}
+  .top{flex-wrap:wrap;gap:.8rem}
+  .zoek{order:3;flex-basis:100%;max-width:none}
+  .iconen{margin-left:auto}
+  .menu>ul{flex-wrap:nowrap;overflow-x:auto}
+  .menu>ul>li>a{white-space:nowrap;padding:.8rem .7rem}
+  .banners{grid-template-columns:1fr}
+  .banner.groot{grid-column:auto;min-height:240px}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .merken{grid-template-columns:repeat(2,1fr)}
+  .stappen{grid-template-columns:1fr}
+  .inspiratie figure:nth-child(4){grid-column:auto}
+  .verhaal-tekst,.winkel-kaart,.brief{padding:1.6rem}
+  .voet{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="proef">Proefversie 3 – niet live</div>
+
+<!-- Bovenbalk -->
+<div class="topbalk">
+  <div class="wrap"><span>Persoonlijk advies in onze winkel</span><span>Gratis verzending vanaf € 50</span><span>Brede selectie wol &amp; garens</span></div>
+</div>
+
+<header id="header">
+  <div class="wrap top">
+    <a class="logo" href="#"><img src="img/logo.png" alt="">Het Wolnestje</a>
+    <form class="zoek" onsubmit="event.preventDefault();zoek(this.q.value)">
+      <input name="q" placeholder="Zoek snel een product…" aria-label="Zoeken">
+      <button aria-label="Zoek"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    </form>
+    <div class="iconen">
+      <a class="icoon" href="#" title="Verlanglijst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg><span class="teller" id="hartTeller">0</span></a>
+      <a class="icoon" href="#" title="Mijn account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="icoon" href="#" title="Winkelmand" id="mandIcoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h11L21 8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span class="teller" id="mandTeller">0</span></a>
+    </div>
+  </div>
+  <nav class="menu wrap" aria-label="Hoofdmenu">
+    <ul>
+      <li><a href="#merken">Merken</a></li>
+      <li><a href="#assortiment" onclick="openCat('garens')">Garens &amp; wol</a>
+        <div class="mega">
+          <div><h4>Garens &amp; wol</h4><ul>
+            <li><a href="#assortiment" onclick="openCat('garens','wol')">Wol (merino, alpaca, mohair)</a></li>
+            <li><a href="#assortiment" onclick="openCat('garens','katoen')">Katoen &amp; linnen</a></li>
+            <li><a href="#assortiment" onclick="openCat('garens','sokken')">Sokkenwol</a></li>
+            <li><a href="#assortiment" onclick="openCat('garens','chunky')">Chunky &amp; XXL</a></li>
+            <li><a href="#assortiment" onclick="openCat('garens','verloop')">Kleurverloop &amp; cakes</a></li>
+            <li><a href="#assortiment" onclick="openCat('garens','duurzaam')">Duurzaam &amp; bio</a></li>
+            <li><a href="#assortiment" onclick="openCat('garens','effect')">Tweed &amp; effectgaren</a></li>
+            <li><a href="#assortiment" onclick="openCat('garens','vilt')">Viltwol</a></li>
+            <li><a href="#assortiment" onclick="openCat('garens','baby')">Babygaren</a></li></ul></div>
+          <figure><img src="img/schap.jpg" alt=""><figcaption>Alle garens ›</figcaption></figure>
+        </div></li>
+      <li><a href="#assortiment" onclick="openCat('naalden')">Breinaalden</a>
+        <div class="mega">
+          <div><h4>Breinaalden</h4><ul>
+            <li><a href="#assortiment" onclick="openCat('naalden','recht')">Rechte breinaalden</a></li>
+            <li><a href="#assortiment" onclick="openCat('naalden','spel')">Naaldenspellen &amp; sokkennaalden</a></li>
+            <li><a href="#assortiment" onclick="openCat('naalden','rond')">Rondbreinaalden</a></li>
+            <li><a href="#assortiment" onclick="openCat('naalden','kortrond')">Korte rondbreinaalden</a></li>
+            <li><a href="#assortiment" onclick="openCat('naalden','sets')">Verwisselbare sets &amp; kabels</a></li></ul></div>
+          <figure><img src="img/naalden-zalm.jpg" alt=""><figcaption>Alle breinaalden ›</figcaption></figure>
+        </div></li>
+      <li><a href="#assortiment" onclick="openCat('benodigdheden','accessoires')">Accessoires</a></li>
+      <li><a href="#assortiment" onclick="openCat('benodigdheden','pakketten')">Breipakketten</a></li>
+      <li><a href="#producten">Haken</a></li>
+      <li><a href="#inspiratie">Patronen</a></li>
+      <li class="sale"><a href="#producten" onclick="kies('sale')">Sale</a></li>
+      <li><a href="#winkel">Over ons</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Crème mededeling met live openingsstatus -->
+<div class="mededeling" id="mededeling">Welkom bij Het Wolnestje</div>
+
+<main>
+  <!-- Intro met wisselende woorden -->
+  <div class="wrap intro reveal">
+    <div class="titelrij">
+      <h1>Alles om te<br>met liefde gemaakt</h1>
+      <ul class="woorden" id="woorden"><li class="aan">breien</li><li>haken</li><li>creëren</li><li>genieten</li></ul>
+    </div>
+  </div>
+
+  <!-- Banners: 2 groot + 4 klein, foto's wisselen rustig -->
+  <div class="wrap banners">
+    <a class="banner groot wissel reveal" href="#producten">
+      <img class="aan" src="img/bollen-kleur.jpg" alt=""><img src="img/sokkengaren.jpg" alt=""><img src="img/schap.jpg" alt="">
+      <span>Nieuwe<br>herfstkleuren</span>
+    </a>
+    <a class="banner groot wissel reveal" href="#producten">
+      <img class="aan" src="img/breien-koffie.jpg" alt=""><img src="img/kabel-roze.jpg" alt=""><img src="img/naturel.jpg" alt="">
+      <span>Samen breien<br>we de winter door</span>
+    </a>
+    <a class="banner patroon zigzag reveal" href="#producten" onclick="kies('wol')"><span>Wol</span></a>
+    <a class="banner wissel reveal" href="#producten" onclick="kies('haken')">
+      <img class="aan" src="img/knuffels.jpg" alt=""><img src="img/roze-haak.jpg" alt="">
+      <span>Haken</span>
+    </a>
+    <a class="banner patroon ruit reveal" href="#producten" onclick="kies('naalden')"><span>Naalden</span></a>
+    <a class="banner patroon golf reveal" href="#producten" onclick="kies('sale')"><span>Sale</span></a>
+  </div>
+
+  <!-- Producten op sfeerfoto -->
+  <section class="sfeer" id="producten">
+    <div class="wrap">
+      <div class="pillen" id="pillen">
+        <button class="pil actief" data-c="alles">Alles</button>
+        <button class="pil" data-c="wol">Wol</button>
+        <button class="pil" data-c="garens">Garens</button>
+        <button class="pil" data-c="breien">Breien</button>
+        <button class="pil" data-c="haken">Haken</button>
+        <button class="pil" data-c="naalden">Naalden</button>
+        <button class="pil" data-c="sale">Sale</button>
+      </div>
+      <div class="rij-kop">
+        <h2 id="rijTitel">Populair in de winkel</h2>
+        <div class="pijlen"><button class="pijl" data-r="-1" aria-label="Vorige">‹</button><button class="pijl" data-r="1" aria-label="Volgende">›</button></div>
+      </div>
+      <div class="carrousel" id="carrousel"></div>
+    </div>
+  </section>
+
+  <!-- Categorieën -->
+  <section class="blok">
+    <div class="wrap">
+      <div class="kop reveal"><h2>Shop per categorie</h2><a href="#assortiment" onclick="openCat('alles')">Bekijk alles</a></div>
+      <div class="cats">
+        <a class="cat reveal" href="#assortiment" onclick="openCat('garens','wol')"><div><img src="img/paars-bollen.jpg" alt=""></div><span>Wol</span></a>
+        <a class="cat reveal" href="#assortiment" onclick="openCat('garens','sokken')"><div><img src="img/sokkengaren.jpg" alt=""></div><span>Sokkenwol</span></a>
+        <a class="cat reveal" href="#assortiment" onclick="openCat('garens','chunky')"><div><img src="img/xxl-grijs.jpg" alt=""></div><span>Chunky &amp; XXL</span></a>
+        <a class="cat reveal" href="#assortiment" onclick="openCat('garens','verloop')"><div><img src="img/regenboog.jpg" alt=""></div><span>Kleurverloop &amp; cakes</span></a>
+        <a class="cat reveal" href="#assortiment" onclick="openCat('naalden')"><div><img src="img/naalden-zalm.jpg" alt=""></div><span>Breinaalden</span></a>
+        <a class="cat reveal" href="#assortiment" onclick="openCat('benodigdheden','pakketten')"><div><img src="img/breien-koffie.jpg" alt=""></div><span>Breipakketten</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Assortiment met filters (garens, breinaalden, breibenodigdheden) -->
+  <section class="blok" id="assortiment" style="padding-top:0">
+    <div class="wrap">
+      <div class="kop"><div><h2 id="shopTitel">Ons assortiment</h2><p>Garens, breinaalden en alles om mee te breien.</p></div></div>
+      <div class="shop">
+        <aside class="zijbalk" id="zijbalk" aria-label="Filters">
+          <div><h3>Categorieën</h3><ul class="catnav" id="catnav"></ul></div>
+          <div id="facetten"></div>
+        </aside>
+        <div>
+          <div class="shopbalk">
+            <span class="aantal" id="aantal"></span>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+              <button class="knop knop-navy filterknop" id="filterknop">Filters</button>
+              <select id="sorteer" aria-label="Sorteren">
+                <option value="pop">Sorteer: populair</option>
+                <option value="nieuw">Sorteer: nieuwste</option>
+                <option value="op">Prijs laag – hoog</option>
+                <option value="af">Prijs hoog – laag</option>
+              </select>
+            </div>
+          </div>
+          <div class="chips" id="chips"></div>
+          <div class="shopgrid" id="shopgrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop op kleur -->
+  <section class="blok" style="padding-top:0">
+    <div class="wrap">
+      <div class="kleuren reveal">
+        <div class="kop"><h2>Shop op kleur</h2><p>Kies een kleur, wij laten zien wat er is.</p></div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verhaal -->
+  <section class="blok" style="padding-top:0">
+    <div class="wrap">
+      <div class="verhaal reveal">
+        <div class="verhaal-tekst">
+          <h2>Wol met een verhaal</h2>
+          <p>We kiezen onze wol met zorg: zacht voor de huid, mooi van kleur en met respect voor dier en natuur. Van merino tot baby alpaca.</p>
+          <div class="stappen">
+            <div class="stap"><b>1</b>Zorgvuldig gekozen wol</div>
+            <div class="stap"><b>2</b>Getest in onze eigen winkel</div>
+            <div class="stap"><b>3</b>Advies, ook online</div>
+          </div>
+          <a class="knop knop-cream" href="#producten">Bekijk alle wol ›</a>
+        </div>
+        <div class="verhaal-foto wissel">
+          <img class="aan" src="img/schapen.jpg" alt="Schapen in de wei"><img src="img/alpacas.jpg" alt="Alpaca's">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Merken -->
+  <section class="blok" id="merken" style="padding-top:0">
+    <div class="wrap">
+      <div class="kop reveal"><h2>Verkrijgbare merken</h2></div>
+      <div class="merken reveal">
+        <a href="#">Wolnestje<br>Basics</a><a href="#">Andes<br>Fibers</a><a href="#">Nordgarn</a><a href="#">Cotton<br>Club</a>
+        <a href="#">KnitPro</a><a href="#">Addi</a><a href="#">Prym</a><a href="#">Clover</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inspiratie -->
+  <section class="blok" id="inspiratie" style="padding-top:0">
+    <div class="wrap">
+      <div class="kop reveal"><h2>Inspiratie</h2><a href="#">Deel jouw creatie #hetwolnestje</a></div>
+      <div class="inspiratie reveal">
+        <figure><img src="img/baby.jpg" alt=""><figcaption>Gehaakte babycocon</figcaption></figure>
+        <figure><img src="img/kabel-blauw.jpg" alt=""><figcaption>Kabelsteek</figcaption></figure>
+        <figure><img src="img/bol-oranje.jpg" alt=""><figcaption>XXL-wol</figcaption></figure>
+        <figure><img src="img/knuffels.jpg" alt=""><figcaption>Amigurumi-knuffels</figcaption></figure>
+        <figure><img src="img/gemeleerd.jpg" alt=""><figcaption>Kleurverloop</figcaption></figure>
+        <figure><img src="img/grof-grijs.jpg" alt=""><figcaption>Grof gebreide plaid</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Winkel -->
+  <section class="blok" id="winkel" style="padding-top:0">
+    <div class="wrap winkel">
+      <div class="winkel-kaart reveal">
+        <h2>Kom langs in onze winkel</h2>
+        <p>Voelen, kiezen en advies krijgen – dat doe je het best in het echt.</p>
+        <div class="tijden" id="tijden"></div>
+        <p><b>Verlengde Oosterdiep WZ 51</b><br>7884 RK Barger-Compascuum<br><a href="tel:+31611862204">06 1186 2204</a> · <a href="mailto:Hetwolnestje@gmail.com">Hetwolnestje@gmail.com</a></p>
+      </div>
+      <div class="winkel-foto reveal"><img src="img/schap.jpg" alt="Wol in de winkel"></div>
+    </div>
+  </section>
+
+  <!-- Nieuwsbrief -->
+  <section class="blok" style="padding-top:0">
+    <div class="wrap">
+      <div class="brief reveal">
+        <div><h2>Nieuwe kleuren &amp; gratis patronen</h2><p style="color:var(--muted)">Eén keer per maand in je mailbox.</p></div>
+        <form id="briefForm">
+          <input type="text" placeholder="Voornaam" required aria-label="Voornaam">
+          <input type="email" placeholder="E-mailadres" required aria-label="E-mailadres">
+          <button class="knop knop-navy">Aanmelden</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap voet">
+    <div><h4>Het Wolnestje</h4><p>Waar creatieve ideeën en werkelijkheid samenkomen. Wol, garens en breibenodigdheden met persoonlijk advies.</p></div>
+    <div><h4>Shop</h4><ul><li><a href="#">Wol</a></li><li><a href="#">Garens</a></li><li><a href="#">Naalden</a></li><li><a href="#">Patronen &amp; Boeken</a></li></ul></div>
+    <div><h4>Service</h4><ul><li><a href="#">Verzending</a></li><li><a href="#">Retourneren</a></li><li><a href="#">Veelgestelde vragen</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div><h4>Volg ons</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">Pinterest</a></li></ul></div>
+  </div>
+  <div class="wrap onder">© 2026 Het Wolnestje · Alle prijzen incl. btw · Proefversie 3</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Producten ---------- */
+const P = [
+  {n:'Merino Soft – Oceaanblauw', m:'Wolnestje Basics', p:6.95, s:null, st:120, img:['oceaanblauw','kabel-blauw'], k:['#2B6CB0','#1E8C8C','#5E3A75'], kl:'blauw', c:'wol', f:1, nieuw:1},
+  {n:'Merino Soft – Okergeel', m:'Wolnestje Basics', p:6.95, s:5.95, st:64, img:['okergeel','bollen-kleur'], k:['#F2B33D','#F07858','#C8325F'], kl:'geel', c:'wol', f:1},
+  {n:'Baby Alpaca – Naturel', m:'Andes Fibers', p:8.50, s:null, st:40, img:['naturel','alpacas'], k:['#EFE6D6','#C9B79C','#8C7B6B'], kl:'naturel', c:'wol', f:1},
+  {n:'Kid Mohair Silk – Roze', m:'Andes Fibers', p:9.95, s:null, st:25, img:['kabel-roze','oudroze'], k:['#F4B6C2','#D98BA0'], kl:'roze', c:'wol', f:0, nieuw:1},
+  {n:'Noorse Scheerwol – Grijs', m:'Nordgarn', p:4.50, s:null, st:200, img:['grijs','grof-grijs'], k:['#9AA0A6','#5F6368'], kl:'grijs', c:'wol', f:0},
+  {n:'Katoen 8/4 – Mint', m:'Cotton Club', p:2.95, s:null, st:300, img:['mint','piramide'], k:['#8FD3BE','#BFE8D9','#1E8C8C','#F4B6C2','#F2B33D'], kl:'groen', c:'garens', f:1},
+  {n:'Linnen Mix – Zand', m:'Cotton Club', p:4.25, s:null, st:80, img:['streng-zand','naturel'], k:['#D9C7A3','#B8C4A9'], kl:'naturel', c:'garens', f:0},
+  {n:'Sokkengaren 4-draads – Regenboog', m:'Nordgarn', p:9.50, s:null, st:55, img:['sokkengaren','regenboog'], k:['#F07858','#2B6CB0','#F2B33D','#C8325F','#1E8C8C','#5E3A75'], kl:'multi', c:'garens', f:1, nieuw:1},
+  {n:'Breipakket Beginnerssjaal', m:'Wolnestje', p:34.95, s:29.95, st:15, img:['breien-koffie','gemeleerd'], k:['#EFE6D6','#5E3A75'], kl:'multi', c:'breien', f:1},
+  {n:'Paarse Droom – Wol', m:'Wolnestje Basics', p:5.95, s:null, st:4, img:['paars','paars-bollen'], k:['#5E3A75','#9B7BC4'], kl:'paars', c:'wol', f:0, nieuw:1},
+  {n:'XXL Chunky Wol – Antraciet', m:'Wolnestje', p:24.95, s:19.95, st:9, img:['xxl-grijs','grof-grijs'], k:['#5F6368','#9AA0A6'], kl:'grijs', c:'wol', f:0},
+  {n:'Verwisselbare rondbreinaaldenset', m:'KnitPro', p:79.95, s:69.95, st:8, img:['naalden-zalm','oudroze'], k:[], kl:'', c:'naalden', f:1},
+  {n:'Amigurumi pakket Vos', m:'Wolnestje', p:19.95, s:null, st:12, img:['knuffels','bol-oranje'], k:['#F07858','#FFFFFF'], kl:'oranje', c:'haken', f:1},
+  {n:'Fuchsia Katoen – Haakgaren', m:'Cotton Club', p:3.25, s:null, st:0, img:['roze-haak','kabel-roze'], k:['#E0479E'], kl:'roze', c:'haken', f:0},
+  {n:'XXL Wol – Zonsondergang', m:'Wolnestje', p:14.95, s:null, st:22, img:['bol-oranje','bol-lila'], k:['#F07858','#9B7BC4'], kl:'oranje', c:'wol', f:0, nieuw:1},
+  {n:'Merino Soft – Lavendel', m:'Wolnestje Basics', p:6.95, s:null, st:33, img:['bol-lila','paars-bollen'], k:['#B9A2E0','#5E3A75'], kl:'paars', c:'wol', f:0},
+];
+const KLEUREN = [
+  ['roze','Roze','#F4A6BD'],['oranje','Oranje','#F07858'],['geel','Geel','#F2B33D'],['groen','Groen','#8FD3BE'],
+  ['blauw','Blauw','#2B6CB0'],['paars','Paars','#7B55A6'],['grijs','Grijs','#9AA0A6'],['naturel','Naturel','#E9DDC7'],
+  ['multi','Multi','conic-gradient(#F07858,#F2B33D,#1E8C8C,#2B6CB0,#7B55A6,#F07858)']
+];
+const TITELS = {alles:'Populair in de winkel', wol:'Wol', garens:'Garens', breien:'Breibenodigdheden', haken:'Haken', naalden:'Naalden', sale:'Nu in de sale'};
+
+const euro = v => '€ ' + v.toFixed(2).replace('.', ',');
+const $ = s => document.querySelector(s);
+let filter = 'alles', kleur = null, zoekterm = '';
+
+/* Kleurknoppen */
+$('#swatches').innerHTML = KLEUREN.map(([id,naam,bg]) => `<button class="swatch" data-k="${id}"><i style="background:${bg}"></i>${naam}</button>`).join('');
+$('#swatches').addEventListener('click', e => {
+  const b = e.target.closest('.swatch'); if (!b) return;
+  const zelfde = kleur === b.dataset.k;
+  kleur = zelfde ? null : b.dataset.k; filter = 'alles'; zoekterm = '';
+  document.querySelectorAll('.swatch').forEach(x => x.classList.toggle('actief', !zelfde && x === b));
+  zetPillen(); toon(); $('#producten').scrollIntoView({behavior:'smooth'});
+});
+
+function kaart(x, i){
+  const labels = [];
+  if (x.s) labels.push(`<span class="label sale">-${Math.round((1 - x.s/x.p)*100)}%</span>`);
+  if (x.nieuw) labels.push('<span class="label">Nieuw</span>');
+  if (x.st === 0) labels.push('<span class="label uit">Uitverkocht</span>');
+  else if (x.st <= 5) labels.push(`<span class="label op">Nog ${x.st} op voorraad</span>`);
+  const prijs = x.s ? `<span class="prijs korting"><del>${euro(x.p)}</del>${euro(x.s)}</span>` : `<span class="prijs">${euro(x.p)}</span>`;
+  const stalen = x.k.length ? `<div class="stalen">${x.k.slice(0,4).map(c => `<i style="--k:${c}"></i>`).join('')}${x.k.length > 4 ? `<small>+${x.k.length-4}</small>` : ''}</div>` : '';
+  return `<article class="kaart" data-i="${i}">
+    <div class="foto"><div class="labels">${labels.join('')}</div>
+      <button class="hart" aria-label="Op verlanglijst">♡</button>
+      <img src="img/${x.img[0]}.jpg" alt="${x.n}" loading="lazy"><img src="img/${x.img[1]}.jpg" alt="" loading="lazy"></div>
+    <div class="info"><span class="merk">${x.m}</span><h3>${x.n}</h3>${stalen}
+      <div class="prijsrij">${prijs}<button class="mand" aria-label="In winkelmand" ${x.st===0?'disabled':''}>+</button></div></div>
+  </article>`;
+}
+function toon(){
+  let lijst = P.map((x,i) => [x,i]);
+  if (filter === 'alles' && !kleur && !zoekterm) lijst = lijst.filter(([x]) => x.f);
+  else if (filter === 'sale') lijst = lijst.filter(([x]) => x.s);
+  else if (filter !== 'alles') lijst = lijst.filter(([x]) => x.c === filter);
+  if (kleur) lijst = lijst.filter(([x]) => x.kl === kleur);
+  if (zoekterm) lijst = lijst.filter(([x]) => (x.n + x.m).toLowerCase().includes(zoekterm));
+  $('#rijTitel').textContent = zoekterm ? `Zoekresultaten voor "${zoekterm}"` : kleur ? `Alles in ${KLEUREN.find(k=>k[0]===kleur)[1].toLowerCase()}` : TITELS[filter];
+  $('#carrousel').innerHTML = lijst.length ? lijst.map(([x,i]) => kaart(x,i)).join('') : '<p class="leeg">Geen producten gevonden – probeer iets anders.</p>';
+  $('#carrousel').scrollLeft = 0;
+}
+function zetPillen(){ document.querySelectorAll('.pil').forEach(p => p.classList.toggle('actief', p.dataset.c === filter)); }
+function kies(c){ filter = c; kleur = null; zoekterm = ''; document.querySelectorAll('.swatch').forEach(x => x.classList.remove('actief')); zetPillen(); toon(); }
+$('#pillen').addEventListener('click', e => { const p = e.target.closest('.pil'); if (p) kies(p.dataset.c); });
+function zoek(q){ zoekterm = q.trim().toLowerCase(); filter = 'alles'; kleur = null; zetPillen(); toon(); $('#producten').scrollIntoView({behavior:'smooth'}); }
+document.querySelectorAll('.pijl').forEach(b => b.addEventListener('click', () => $('#carrousel').scrollBy({left: b.dataset.r * 500})));
+
+/* Winkelmand + verlanglijst */
+let mand = 0, harten = 0;
+function melding(t){ const el = $('#toast'); el.textContent = t; el.classList.add('zien'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('zien'), 2400); }
+function bump(el){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+$('#carrousel').addEventListener('click', e => {
+  const k = e.target.closest('.kaart'); if (!k) return;
+  const x = P[k.dataset.i];
+  if (e.target.closest('.mand')) {
+    const a = e.target.closest('.mand').getBoundingClientRect(), d = $('#mandIcoon').getBoundingClientRect();
+    const bol = document.createElement('div'); bol.className = 'vlieg';
+    bol.style.setProperty('--k', x.k[0] || '#24086B'); bol.style.left = a.left + 5 + 'px'; bol.style.top = a.top + 5 + 'px';
+    document.body.appendChild(bol);
+    requestAnimationFrame(() => { bol.style.transform = `translate(${d.left-a.left}px,${d.top-a.top}px) scale(.4)`; bol.style.opacity = '.3'; });
+    setTimeout(() => { bol.remove(); mand++; $('#mandTeller').textContent = mand; bump($('#mandTeller')); }, 800);
+    melding(`${x.n} zit in je winkelmand`);
+  }
+  if (e.target.closest('.hart')) {
+    const h = e.target.closest('.hart'); const aan = !h.classList.contains('aan');
+    h.classList.toggle('aan', aan); h.textContent = aan ? '♥' : '♡';
+    harten += aan ? 1 : -1; $('#hartTeller').textContent = harten; bump($('#hartTeller'));
+    if (aan) melding('Bewaard op je verlanglijst');
+  }
+});
+
+/* Wisselende woorden */
+const woorden = document.querySelectorAll('#woorden li'); let w = 0;
+setInterval(() => { woorden[w].classList.remove('aan'); w = (w+1) % woorden.length; woorden[w].classList.add('aan'); }, 2200);
+
+/* Foto's in banners en verhaal wisselen om de beurt, rustig overvloeiend */
+const wissels = [...document.querySelectorAll('.wissel')].map(el => ({imgs: el.querySelectorAll('img'), i: 0}));
+let beurt = 0;
+setInterval(() => {
+  const t = wissels[beurt]; t.imgs[t.i].classList.remove('aan'); t.i = (t.i + 1) % t.imgs.length; t.imgs[t.i].classList.add('aan');
+  beurt = (beurt + 1) % wissels.length;
+}, 1600);
+
+/* Header schaduw bij scrollen */
+addEventListener('scroll', () => $('#header').classList.toggle('klein', scrollY > 30), {passive:true});
+
+/* Rustig verschijnen bij scrollen */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('zicht'); io.unobserve(e.target); } }), {threshold:.1});
+document.querySelectorAll('.reveal').forEach((el,i) => { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el); });
+
+/* Openingstijden + live status in de crème balk */
+const TIJDEN = [null,[13.25,18],[10,18],[10,18],[10,18],[10,18],[10,18]];
+const DAGEN = ['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
+const fmt = u => { const h = Math.floor(u), m = Math.round((u-h)*60); return `${String(h).padStart(2,'0')}.${String(m).padStart(2,'0')}`; };
+const nu = new Date(), dag = nu.getDay(), uur = nu.getHours() + nu.getMinutes()/60;
+$('#tijden').innerHTML = [1,2,3,4,5,6,0].map(d => { const t = TIJDEN[d], c = d === dag ? ' class="vandaag"' : '';
+  return `<span${c}>${DAGEN[d]}</span><span${c}>${t ? fmt(t[0]) + ' – ' + fmt(t[1]) + ' uur' : 'Gesloten'}</span>`; }).join('');
+const vandaag = TIJDEN[dag], open = vandaag && uur >= vandaag[0] && uur < vandaag[1];
+let volgende = ''; for (let i = 1; i <= 7; i++) { const d = (dag + i) % 7; if (TIJDEN[d]) { volgende = `${DAGEN[d].toLowerCase()} om ${fmt(TIJDEN[d][0])} uur`; break; } }
+const voorOpen = vandaag && uur < vandaag[0];
+$('#mededeling').innerHTML = open
+  ? `<span class="bol"></span>Onze winkel in Barger-Compascuum is <b>nu open</b> tot ${fmt(vandaag[1])} uur – kom gezellig langs!`
+  : `<span class="bol dicht"></span>Onze winkel is nu gesloten – we zijn weer open <b>${voorOpen ? 'vandaag om ' + fmt(vandaag[0]) + ' uur' : volgende}</b>.`;
+
+/* Nieuwsbrief */
+$('#briefForm').addEventListener('submit', e => { e.preventDefault(); e.target.innerHTML = '<p style="font-weight:700;color:var(--navy)">Bedankt! Je eerste gratis patroon is onderweg.</p>'; });
+
+/* =====================================================================
+   ASSORTIMENT: garens, breinaalden en breibenodigdheden met filters
+   (voorbeeldproducten; prijzen en samenstellingen zijn indicatief)
+   ===================================================================== */
+const CATS = [
+  {id:'garens', naam:'Garens & wol', subs:[['wol','Wol (merino, alpaca, mohair)'],['katoen','Katoen & linnen'],['sokken','Sokkenwol'],['chunky','Chunky & XXL'],['verloop','Kleurverloop & cakes'],['duurzaam','Duurzaam & bio'],['effect','Tweed & effectgaren'],['vilt','Viltwol'],['baby','Babygaren']]},
+  {id:'naalden', naam:'Breinaalden', subs:[['recht','Rechte breinaalden'],['spel','Naaldenspellen & sokkennaalden'],['rond','Rondbreinaalden'],['kortrond','Korte rondbreinaalden'],['sets','Verwisselbare sets & kabels']]},
+  {id:'benodigdheden', naam:'Breibenodigdheden', subs:[['accessoires','Accessoires'],['pakketten','Breipakketten']]},
+];
+const DIKTES = ['Lace','Fingering','Sport','DK','Aran','Chunky','Super chunky'];
+const DIKTE_INFO = {Lace:'naald 2–3,5', Fingering:'naald 2,5–3,5', Sport:'naald 3–4', DK:'naald 3,5–4,5', Aran:'naald 4,5–6', Chunky:'naald 6–8', 'Super chunky':'naald 9+'};
+const ND = [['2 – 3 mm',2,3],['3,5 – 4,5 mm',3.5,4.5],['5 – 6 mm',5,6],['7 – 10 mm',7,10],['12 mm en dikker',12,99]];
+const TOEP = ['Trui','Vest','Sjaal & omslagdoek','Sokken','Muts','Baby','Deken & plaid'];
+const DIK = ['2 mm','2,5 mm','3 mm','3,5 mm','4 mm','4,5 mm','5 mm','6 mm','7 mm','8 mm','10 mm'];
+
+const A = [
+  // ---- Garens & wol ----
+  {n:'Merino Soft', m:'Wolnestje Basics', c:'garens', sub:'wol', p:6.95, st:120, img:['oceaanblauw','kabel-blauw'], k:[['#2B6CB0','Oceaanblauw'],['#F2B33D','Okergeel'],['#B9A2E0','Lavendel'],['#5E3A75','Pruim'],['#EFE6D6','Naturel']], dikte:'DK', nd:[4,4.5], mat:['Merino'], toep:['Trui','Vest','Muts','Sjaal & omslagdoek'], gr:'50 g · 125 m', pop:98},
+  {n:'Cool Wool', m:'Lana Grossa', c:'garens', sub:'wol', p:5.95, st:80, img:['kabel-blauw','oceaanblauw'], k:[['#1E8C8C','Petrol'],['#C8325F','Framboos'],['#9AA0A6','Grijs'],['#F4B6C2','Roze']], dikte:'Sport', nd:[3,3.5], mat:['Merino'], toep:['Trui','Vest','Baby'], gr:'50 g · 160 m', pop:90},
+  {n:'Baby Alpaca', m:'Andes Fibers', c:'garens', sub:'wol', p:8.50, st:40, img:['naturel','alpacas'], k:[['#EFE6D6','Naturel'],['#C9B79C','Zand'],['#8C7B6B','Bruin']], dikte:'DK', nd:[3.5,4], mat:['Alpaca'], toep:['Sjaal & omslagdoek','Muts','Trui'], gr:'50 g · 150 m', pop:70},
+  {n:'Setasuri', m:'Lana Grossa', c:'garens', sub:'wol', p:8.95, st:30, img:['kabel-roze','oudroze'], k:[['#F4B6C2','Oudroze'],['#B9A2E0','Lila'],['#EFE6D6','Ecru']], dikte:'Lace', nd:[3.5,5], mat:['Alpaca'], toep:['Sjaal & omslagdoek','Trui'], gr:'25 g · 200 m', pop:55, nieuw:1},
+  {n:'Kid Mohair Silk', m:'Andes Fibers', c:'garens', sub:'wol', p:9.95, st:25, img:['oudroze','kabel-roze'], k:[['#F4B6C2','Roze'],['#9AA0A6','Grijs']], dikte:'Lace', nd:[3,5], mat:['Mohair'], toep:['Trui','Sjaal & omslagdoek'], gr:'25 g · 210 m', pop:60},
+  {n:'Noorse Scheerwol', m:'Nordgarn', c:'garens', sub:'wol', p:4.50, st:200, img:['grijs','grof-grijs'], k:[['#9AA0A6','Grijs'],['#5F6368','Antraciet'],['#EFE6D6','Ecru']], dikte:'Aran', nd:[4,5], mat:['Wol'], toep:['Trui','Muts'], gr:'50 g · 100 m', pop:50},
+  {n:'Catania', m:'Schachenmayr', c:'garens', sub:'katoen', p:2.75, st:300, img:['mint','piramide'], k:[['#8FD3BE','Mint'],['#F4B6C2','Roze'],['#F2B33D','Geel'],['#2B6CB0','Blauw'],['#F07858','Koraal'],['#FFFFFF','Wit']], dikte:'Sport', nd:[2.5,3.5], mat:['Katoen'], toep:['Baby','Trui'], gr:'50 g · 125 m', pop:88},
+  {n:'Stone Washed', m:'Scheepjes', c:'garens', sub:'katoen', p:3.95, st:150, img:['blauw-zacht','gemeleerd'], k:[['#7FA7C9','Lichtblauw'],['#B9A2E0','Lila'],['#8FD3BE','Jade'],['#9AA0A6','Steengrijs']], dikte:'Sport', nd:[2.5,3.5], mat:['Katoen','Acryl'], toep:['Trui','Vest','Sjaal & omslagdoek'], gr:'50 g · 130 m', pop:85},
+  {n:'Linnen Mix', m:'Cotton Club', c:'garens', sub:'katoen', p:4.25, st:80, img:['streng-zand','naturel'], k:[['#D9C7A3','Zand'],['#B8C4A9','Salie']], dikte:'DK', nd:[3.5,4], mat:['Linnen','Katoen'], toep:['Trui','Vest'], gr:'50 g · 120 m', pop:40},
+  {n:'Meilenweit 100 (4-draads)', m:'Lana Grossa', c:'garens', sub:'sokken', p:10.95, st:55, img:['sokkengaren','regenboog'], k:[['#F07858','Herfst'],['#2B6CB0','Denim'],['#C8325F','Bessen']], dikte:'Fingering', nd:[2.5,3], mat:['Wol','Polyamide'], toep:['Sokken'], gr:'100 g · 420 m', pop:92},
+  {n:'Meilenweit 6-draads', m:'Lana Grossa', c:'garens', sub:'sokken', p:12.95, st:30, img:['regenboog','sokkengaren'], k:[['#5E3A75','Pruim'],['#9AA0A6','Grijs']], dikte:'Sport', nd:[3,3.5], mat:['Wol','Polyamide'], toep:['Sokken'], gr:'150 g · 375 m', pop:58},
+  {n:'Norwool Plus', m:'Durable', c:'garens', sub:'sokken', p:4.95, st:70, img:['gemeleerd','grijs'], k:[['#9AA0A6','Grijs'],['#C8325F','Rood'],['#1E8C8C','Petrol']], dikte:'Fingering', nd:[2.5,3], mat:['Wol','Polyamide'], toep:['Sokken','Trui'], gr:'50 g · 205 m', pop:62},
+  {n:'Sokkengaren 8-draads', m:'Nordgarn', c:'garens', sub:'sokken', p:13.95, st:4, img:['kleuren-hoog','sokkengaren'], k:[['#F2B33D','Mosterd'],['#2B6CB0','Blauw']], dikte:'DK', nd:[3.5,4], mat:['Wol','Polyamide'], toep:['Sokken'], gr:'150 g · 300 m', pop:35, nieuw:1},
+  {n:'Gigante', m:'Lana Grossa', c:'garens', sub:'chunky', p:9.95, st:40, img:['xxl-grijs','grof-grijs'], k:[['#5F6368','Antraciet'],['#EFE6D6','Ecru'],['#C8325F','Framboos']], dikte:'Super chunky', nd:[8,10], mat:['Wol','Alpaca'], toep:['Trui','Muts','Deken & plaid'], gr:'50 g · 40 m', pop:75},
+  {n:'Brio XL', m:'DMC', c:'garens', sub:'chunky', p:6.95, st:60, img:['bol-groen','xxl-grijs'], k:[['#2FB36B','Groen'],['#F07858','Oranje'],['#2B6CB0','Blauw']], dikte:'Chunky', nd:[7,8], mat:['Acryl'], toep:['Trui','Muts','Deken & plaid'], gr:'100 g · 70 m', pop:66, nieuw:1},
+  {n:'Puffy', m:'Alize', c:'garens', sub:'chunky', p:5.95, st:90, img:['bol-lila','bol-oranje'], k:[['#B9A2E0','Lila'],['#F4B6C2','Roze'],['#FFFFFF','Wit']], dikte:'Super chunky', nd:null, mat:['Overig'], toep:['Deken & plaid','Baby'], gr:'100 g · breien met je handen', pop:72},
+  {n:'XXL Lontwol', m:'Wolnestje', c:'garens', sub:'chunky', p:24.95, s:19.95, st:9, img:['bol-oranje','bol-lila'], k:[['#F07858','Zonsondergang'],['#9B7BC4','Lavendel']], dikte:'Super chunky', nd:[12,15], mat:['Merino'], toep:['Deken & plaid'], gr:'250 g · 30 m', pop:45},
+  {n:'Colour Crafter Cake', m:'Scheepjes', c:'garens', sub:'verloop', p:12.95, st:35, img:['regenboog','gemeleerd'], k:[['#F07858','Zomer'],['#5E3A75','Nacht'],['#1E8C8C','Zee']], dikte:'DK', nd:[4,4.5], mat:['Acryl'], toep:['Sjaal & omslagdoek','Deken & plaid'], gr:'200 g · 500 m', pop:80, nieuw:1},
+  {n:'Adina Batik', m:'Rellana', c:'garens', sub:'verloop', p:3.95, st:60, img:['bollen-kleur','regenboog'], k:[['#F4B6C2','Roze-mix'],['#2B6CB0','Blauw-mix']], dikte:'Sport', nd:[3,3.5], mat:['Katoen'], toep:['Baby','Sjaal & omslagdoek'], gr:'50 g', pop:38},
+  {n:'Organicon', m:'Scheepjes', c:'garens', sub:'duurzaam', p:4.25, st:70, img:['piramide','naturel'], k:[['#EFE6D6','Ecru'],['#8FD3BE','Salie'],['#F2B33D','Oker']], dikte:'DK', nd:[4,4.5], mat:['Katoen'], toep:['Baby','Trui'], gr:'50 g', pop:48},
+  {n:'Ecopuno', m:'Lana Grossa', c:'garens', sub:'duurzaam', p:7.95, st:45, img:['naturel','streng-zand'], k:[['#EFE6D6','Ecru'],['#9AA0A6','Grijs'],['#D98BA0','Oudroze']], dikte:'Aran', nd:[5,6], mat:['Alpaca','Katoen','Merino'], toep:['Vest','Sjaal & omslagdoek'], gr:'50 g · 215 m', pop:64},
+  {n:'Magnum Tweed', m:'DMC', c:'garens', sub:'effect', p:5.50, st:40, img:['paars','gemeleerd'], k:[['#5E3A75','Pruim'],['#5F6368','Antraciet']], dikte:'Aran', nd:[5,6], mat:['Wol','Acryl'], toep:['Trui','Muts'], gr:'50 g', pop:42},
+  {n:'Filo Lurex', m:'Lana Grossa', c:'garens', sub:'effect', p:4.95, st:50, img:['roze-haak','kabel-roze'], k:[['#D4AF37','Goud'],['#C0C0C0','Zilver']], dikte:'Fingering', nd:[2.5,4], mat:['Overig'], toep:['Trui','Sjaal & omslagdoek'], gr:'25 g · meebreidraad', pop:30},
+  {n:'Feltro viltwol', m:'Lana Grossa', c:'garens', sub:'vilt', p:4.95, st:60, img:['okergeel','bollen-kleur'], k:[['#F2B33D','Oker'],['#C8325F','Rood'],['#2FB36B','Groen']], dikte:'Aran', nd:[7,8], mat:['Wol'], toep:['Muts'], gr:'50 g · krimpt bij vilten', pop:36},
+  {n:'Baby Merino', m:'Wolnestje Basics', c:'garens', sub:'baby', p:5.50, st:65, img:['oudroze','mint'], k:[['#F4B6C2','Babyroze'],['#BFE8D9','Mint'],['#BFDDF2','Babyblauw'],['#FFFFFF','Wit']], dikte:'Fingering', nd:[3,3.5], mat:['Merino'], toep:['Baby','Vest','Muts'], gr:'50 g · 175 m', pop:54},
+
+  // ---- Breinaalden ----
+  {n:'Rechte breinaalden aluminium 35 cm', m:'Pony', c:'naalden', sub:'recht', p:4.95, st:100, icon:['recht','#DDEFF7'], keuze:[['Dikte',DIK]], nd:[2,10], mat:['Aluminium'], toep:[], pop:70},
+  {n:'Symfonie rechte breinaalden hout 35 cm', m:'KnitPro', c:'naalden', sub:'recht', p:8.95, st:40, icon:['recht','#FDF1D6'], keuze:[['Dikte',DIK.slice(2,10)]], nd:[3,8], mat:['Hout'], toep:[], pop:60, nieuw:1},
+  {n:'Bamboe breinaalden 35 cm', m:'Seeknit', c:'naalden', sub:'recht', p:6.50, st:55, icon:['recht','#E7F4EC'], keuze:[['Dikte',DIK.slice(2)]], nd:[3,10], mat:['Bamboe'], toep:[], pop:52},
+  {n:'Naaldenspel bamboe 15 cm (5 st.)', m:'Seeknit', c:'naalden', sub:'spel', p:7.50, st:35, icon:['spel','#E7F4EC'], keuze:[['Dikte',DIK.slice(0,5)]], nd:[2,4], mat:['Bamboe'], toep:['Sokken','Muts'], pop:50},
+  {n:'Sokkennaalden aluminium 20 cm (5 st.)', m:'Pony', c:'naalden', sub:'spel', p:5.95, st:3, icon:['spel','#DDEFF7'], keuze:[['Dikte',DIK.slice(0,7)]], nd:[2,5], mat:['Aluminium'], toep:['Sokken','Muts'], pop:57},
+  {n:'CraSyTrio flexibel naaldenspel (3 st.)', m:'Addi', c:'naalden', sub:'spel', p:19.95, st:20, icon:['spel','#FCE6E6'], keuze:[['Dikte',DIK.slice(0,7)]], nd:[2,5], mat:['Metaal'], toep:['Sokken','Muts'], pop:63, nieuw:1},
+  {n:'Rondbreinaald', m:'KnitPro', c:'naalden', sub:'rond', p:8.95, st:90, icon:['rond','#FDF1D6'], keuze:[['Lengte',['40 cm','60 cm','80 cm','100 cm','120 cm']],['Dikte',DIK]], nd:[2,10], mat:['Metaal'], toep:['Trui','Vest','Muts','Deken & plaid'], pop:84},
+  {n:'Korte rondbreinaald 20 cm', m:'Addi', c:'naalden', sub:'kortrond', p:11.95, st:25, icon:['rond','#E7F4EC'], keuze:[['Dikte',DIK.slice(0,7)]], nd:[2,5], mat:['Metaal'], toep:['Sokken'], pop:46, nieuw:1},
+  {n:'Korte rondbreinaald 25 cm', m:'Addi', c:'naalden', sub:'kortrond', p:11.95, st:25, icon:['rond','#DDEFF7'], keuze:[['Dikte',DIK.slice(0,8)]], nd:[2,6], mat:['Metaal'], toep:['Sokken','Muts'], pop:44},
+  {n:'Verwisselbare rondbreinaaldenset', m:'KnitPro', c:'naalden', sub:'sets', p:79.95, s:69.95, st:8, img:['naalden-zalm','oudroze'], nd:[3,8], mat:['Hout'], toep:['Trui','Vest','Deken & plaid'], gr:'8 maten · 3 kabels · etui', pop:65},
+  {n:'Losse kabel voor verwisselbare naalden', m:'KnitPro', c:'naalden', sub:'sets', p:5.95, st:60, icon:['kabel','#F6F4FA'], keuze:[['Lengte',['40 cm','60 cm','80 cm','100 cm','150 cm']]], nd:null, mat:['Metaal'], toep:[], pop:33},
+
+  // ---- Breibenodigdheden: accessoires ----
+  {n:'Stekenmarkeerders (20 st.)', m:'Wolnestje', c:'benodigdheden', sub:'accessoires', p:3.95, st:150, icon:['markeer','#FCE6E6'], mat:['Overig'], toep:[], pop:77},
+  {n:'Stekenhouder groot', m:'Prym', c:'benodigdheden', sub:'accessoires', p:3.50, st:45, icon:['houder','#DDEFF7'], mat:['Metaal'], toep:['Trui','Vest'], pop:41},
+  {n:'Breivingerhoed Noors breien', m:'Prym', c:'benodigdheden', sub:'accessoires', p:4.95, st:30, icon:['vingerhoed','#FDF1D6'], mat:['Overig'], toep:['Trui','Muts'], pop:37},
+  {n:'Breivork esdoorn', m:'Wolnestje', c:'benodigdheden', sub:'accessoires', p:6.95, st:20, icon:['vork','#FDF1D6'], mat:['Hout'], toep:[], pop:22},
+  {n:'Rijgnaalden (2 st.)', m:'Prym', c:'benodigdheden', sub:'accessoires', p:2.25, st:80, icon:['rijg','#F6F4FA'], mat:['Metaal'], toep:[], pop:39},
+  {n:'Wolnaalden set (3 st.)', m:'Prym', c:'benodigdheden', sub:'accessoires', p:2.50, st:0, icon:['rijg','#E7F4EC'], mat:['Metaal'], toep:[], pop:43},
+  {n:'Breiringen set (4 maten)', m:'Wolnestje', c:'benodigdheden', sub:'accessoires', p:12.95, st:15, icon:['ring','#FCE6E6'], mat:['Overig'], toep:['Muts','Sjaal & omslagdoek'], pop:31},
+  {n:'Toerenteller', m:'KnitPro', c:'benodigdheden', sub:'accessoires', p:3.95, st:70, icon:['teller','#DDEFF7'], mat:['Overig'], toep:[], pop:58, nieuw:1},
+  {n:'Meetlint 150 cm', m:'Prym', c:'benodigdheden', sub:'accessoires', p:2.95, st:90, icon:['meetlint','#FDF1D6'], mat:['Overig'], toep:[], pop:47, nieuw:1},
+  {n:'Wolwinder', m:'KnitPro', c:'benodigdheden', sub:'accessoires', p:34.95, st:10, icon:['winder','#E7F4EC'], mat:['Overig'], toep:[], pop:40, nieuw:1},
+  {n:'Blokmatten (9 st.) + spelden', m:'KnitPro', c:'benodigdheden', sub:'accessoires', p:29.95, st:12, icon:['blok','#F6F4FA'], mat:['Overig'], toep:['Sjaal & omslagdoek','Trui'], pop:34, nieuw:1},
+  {n:'Projecttas linnen', m:'Wolnestje', c:'benodigdheden', sub:'accessoires', p:14.95, st:25, icon:['tas','#FDF1D6'], mat:['Linnen'], toep:[], pop:49, nieuw:1},
+  {n:'Kleurkaart Merino Soft', m:'Wolnestje', c:'benodigdheden', sub:'accessoires', p:4.95, st:40, icon:['kaart','#FCE6E6'], mat:['Merino'], toep:[], gr:'alle kleuren als echt staaltje', pop:26, nieuw:1},
+
+  // ---- Breibenodigdheden: breipakketten ----
+  {n:'Breipakket Beginnerssjaal', m:'Wolnestje', c:'benodigdheden', sub:'pakketten', p:34.95, s:29.95, st:15, img:['breien-koffie','gemeleerd'], k:[['#EFE6D6','Naturel'],['#5E3A75','Pruim']], nd:[5,5], mat:['Merino'], toep:['Sjaal & omslagdoek'], gr:'incl. naalden en patroon', pop:86},
+  {n:'Breipakket Raglantrui Lente', m:'Wolnestje', c:'benodigdheden', sub:'pakketten', p:59.95, st:10, img:['kabel-blauw','oceaanblauw'], k:[['#2B6CB0','Oceaanblauw'],['#F2B33D','Okergeel']], keuze:[['Maat',['XS','S','M','L','XL','2XL','3XL']]], nd:[4,4.5], mat:['Merino'], toep:['Trui'], gr:'top-down · incl. patroon', pop:73, nieuw:1},
+  {n:'Breipakket Omslagdoek Ajour', m:'Wolnestje', c:'benodigdheden', sub:'pakketten', p:39.95, st:12, img:['naturel','streng-zand'], k:[['#EFE6D6','Ecru'],['#D98BA0','Oudroze']], nd:[5,6], mat:['Alpaca','Katoen'], toep:['Sjaal & omslagdoek'], gr:'incl. patroon', pop:61},
+  {n:'Breipakket Babyvestje & mutsje', m:'Wolnestje', c:'benodigdheden', sub:'pakketten', p:27.95, st:14, img:['oudroze','mint'], k:[['#F4B6C2','Babyroze'],['#BFE8D9','Mint']], keuze:[['Maat',['0–3 mnd','3–6 mnd','6–12 mnd','12–18 mnd']]], nd:[3,3.5], mat:['Merino'], toep:['Baby','Vest','Muts'], gr:'incl. knoopjes en patroon', pop:59},
+  {n:'Breipakket Eerste sokken', m:'Wolnestje', c:'benodigdheden', sub:'pakketten', p:24.95, st:18, img:['sokkengaren','regenboog'], keuze:[['Maat',['36–38','39–41','42–44','45–47']]], nd:[2.5,3], mat:['Wol','Polyamide'], toep:['Sokken'], gr:'incl. naaldenspel en uitleg', pop:68, nieuw:1},
+  {n:'Breipakket Chunky plaid', m:'Wolnestje', c:'benodigdheden', sub:'pakketten', p:69.95, st:6, img:['xxl-grijs','grof-grijs'], k:[['#5F6368','Antraciet'],['#EFE6D6','Ecru']], nd:[10,10], mat:['Wol','Alpaca'], toep:['Deken & plaid'], gr:'± 100 × 140 cm', pop:52},
+  {n:'Breipakket Noorse trui', m:'Wolnestje', c:'benodigdheden', sub:'pakketten', p:64.95, st:7, img:['grijs','gemeleerd'], keuze:[['Maat',['S','M','L','XL','2XL']]], nd:[4,5], mat:['Wol'], toep:['Trui'], gr:'met kleurpatroon', pop:57},
+];
+
+/* Eenvoudige productillustraties voor naalden en accessoires (geen eigen foto's) */
+function icoon(type, bg){
+  const s = 'fill="none" stroke="#24086B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"';
+  const v = {
+    recht:`<path ${s} d="M52 168L132 40M78 172L158 44"/><circle cx="136" cy="34" r="11" fill="#D2335C"/><circle cx="162" cy="38" r="11" fill="#F2B33D"/>`,
+    spel:`<path ${s} d="M40 150L120 50M62 160L142 60M84 170L164 70M106 178L178 88"/>`,
+    rond:`<path ${s} d="M60 70C30 190 170 190 140 70"/><path ${s} d="M60 70L70 28M140 70L130 28"/>`,
+    kabel:`<path ${s} d="M100 40a50 50 0 1 0 1 0M100 58a32 32 0 1 0 1 0"/><circle cx="100" cy="40" r="8" fill="#D2335C"/>`,
+    markeer:`<g ${s}><circle cx="60" cy="70" r="18" stroke="#D2335C"/><circle cx="110" cy="60" r="18" stroke="#1E8C8C"/><circle cx="150" cy="95" r="18" stroke="#F2B33D"/><circle cx="80" cy="125" r="18" stroke="#24086B"/><circle cx="130" cy="145" r="18" stroke="#F07858"/></g>`,
+    houder:`<path ${s} d="M40 150L165 70"/><path ${s} d="M40 150C20 175 70 185 75 160L170 100"/><circle cx="165" cy="70" r="12" fill="#F2B33D"/>`,
+    vingerhoed:`<circle cx="100" cy="120" r="42" ${s}/><path ${s} d="M78 82c0-25 18-30 22-30s22 5 22 30M70 90c-12-20 0-35 10-35M130 90c12-20 0-35-10-35"/>`,
+    vork:`<path ${s} d="M100 180V95M75 95h50M75 95V30M100 95V30M125 95V30"/>`,
+    rijg:`<path ${s} d="M45 165L150 45"/><ellipse cx="155" cy="40" rx="9" ry="18" transform="rotate(42 155 40)" ${s}/>`,
+    ring:`<circle cx="100" cy="105" r="55" ${s}/><g ${s}><path d="M100 50V35M100 160v15M45 105H30M155 105h15M61 66l-10-10M139 144l10 10M139 66l10-10M61 144l-10 10"/></g>`,
+    teller:`<rect x="45" y="55" width="110" height="90" rx="18" ${s}/><text x="100" y="118" text-anchor="middle" font-family="Figtree,Arial" font-weight="800" font-size="46" fill="#24086B">12</text>`,
+    meetlint:`<circle cx="80" cy="100" r="45" ${s}/><circle cx="80" cy="100" r="12" fill="#F2B33D"/><path ${s} d="M125 100h50v26h-50"/><path stroke="#24086B" stroke-width="4" d="M138 100v10M150 100v14M162 100v10"/>`,
+    winder:`<path ${s} d="M60 150h80l-12-80H72z"/><ellipse cx="100" cy="70" rx="28" ry="9" ${s}/><path ${s} d="M140 120h30v-30"/><circle cx="170" cy="85" r="8" fill="#D2335C"/>`,
+    blok:`<g ${s}><rect x="40" y="40" width="36" height="36" rx="5"/><rect x="82" y="40" width="36" height="36" rx="5"/><rect x="124" y="40" width="36" height="36" rx="5"/><rect x="40" y="82" width="36" height="36" rx="5"/><rect x="82" y="82" width="36" height="36" rx="5"/><rect x="124" y="82" width="36" height="36" rx="5"/><rect x="40" y="124" width="36" height="36" rx="5"/><rect x="82" y="124" width="36" height="36" rx="5"/><rect x="124" y="124" width="36" height="36" rx="5"/></g>`,
+    tas:`<path ${s} d="M45 80h110l-10 95H55z"/><path ${s} d="M75 80c0-40 50-40 50 0"/><circle cx="100" cy="128" r="16" fill="#D2335C"/>`,
+    kaart:`<rect x="45" y="35" width="110" height="130" rx="12" ${s}/><g><circle cx="75" cy="70" r="11" fill="#2B6CB0"/><circle cx="105" cy="70" r="11" fill="#F2B33D"/><circle cx="135" cy="70" r="11" fill="#D2335C"/><circle cx="75" cy="102" r="11" fill="#B9A2E0"/><circle cx="105" cy="102" r="11" fill="#1E8C8C"/><circle cx="135" cy="102" r="11" fill="#EFE6D6"/><circle cx="75" cy="134" r="11" fill="#5E3A75"/><circle cx="105" cy="134" r="11" fill="#F07858"/><circle cx="135" cy="134" r="11" fill="#8FD3BE"/></g>`,
+  }[type] || '';
+  return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="${bg}"/>${v}</svg>`);
+}
+
+/* Kleur (hex) -> kleurgroep voor het kleurfilter */
+function kleurGroep(hex){
+  const r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
+  const mx = Math.max(r,g,b), mn = Math.min(r,g,b), l = (mx+mn)/2, d = mx-mn;
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2*l - 1));
+  let h = 0;
+  if (d) { h = mx === r ? ((g-b)/d) % 6 : mx === g ? (b-r)/d + 2 : (r-g)/d + 4; h = (h*60 + 360) % 360; }
+  if (s < .12) return l > .85 ? 'Wit' : 'Grijs';
+  if (h >= 20 && h < 65 && l > .68 && s < .7) return 'Naturel';
+  if (h < 12 || h >= 345) return 'Rood';
+  if (h < 40) return 'Oranje';
+  if (h < 65) return 'Geel';
+  if (h < 175) return 'Groen';
+  if (h < 255) return 'Blauw';
+  if (h < 295) return 'Paars';
+  return 'Roze';
+}
+const KLEURBOL = {Wit:'#FFFFFF',Grijs:'#9AA0A6',Naturel:'#E9DDC7',Rood:'#C8325F',Oranje:'#F07858',Geel:'#F2B33D',Groen:'#8FD3BE',Blauw:'#2B6CB0',Paars:'#7B55A6',Roze:'#F4A6BD'};
+
+const FACETS = [
+  {id:'merk',  titel:'Merk',        w:x => [x.m]},
+  {id:'dikte', titel:'Garendikte',  w:x => x.dikte ? [x.dikte] : [], volgorde:DIKTES, info:DIKTE_INFO},
+  {id:'nd',    titel:'Naalddikte',  w:x => x.nd ? ND.filter(b => x.nd[0] <= b[2] && x.nd[1] >= b[1]).map(b => b[0]) : [], volgorde:ND.map(b => b[0])},
+  {id:'mat',   titel:'Materiaal',   w:x => x.mat || []},
+  {id:'toep',  titel:'Toepassing',  w:x => x.toep || [], volgorde:TOEP},
+  {id:'kleur', titel:'Kleur',       w:x => [...new Set((x.k || []).map(c => kleurGroep(c[0])))], bol:true},
+];
+let cat = 'alles', sub = null, sorteer = 'pop';
+const sel = {}; FACETS.forEach(f => sel[f.id] = new Set());
+const dicht = new Set(['kleur']);   // filtergroepen die standaard ingeklapt zijn
+
+const inCat = x => cat === 'alles' || (x.c === cat && (!sub || x.sub === sub));
+const past = (x, behalve) => FACETS.every(f => f.id === behalve || !sel[f.id].size || f.w(x).some(v => sel[f.id].has(v)));
+const prijsVan = x => x.s || x.p;
+const mm = n => String(n).replace('.', ',');
+
+function catNaam(){ if (cat === 'alles') return 'Ons assortiment'; const c = CATS.find(c => c.id === cat); return sub ? c.subs.find(s => s[0] === sub)[1] : c.naam; }
+
+function tekenCatnav(){
+  $('#catnav').innerHTML = `<li><button class="${cat==='alles'?'actief':''}" data-c="alles">Alles</button></li>` + CATS.map(c => `
+    <li><button class="${cat===c.id && !sub ? 'actief' : ''}" data-c="${c.id}">${c.naam}</button>
+      ${cat === c.id ? `<ul>${c.subs.map(([id,naam]) => `<li><button class="${sub===id?'actief':''}" data-c="${c.id}" data-s="${id}">${naam}</button></li>`).join('')}</ul>` : ''}
+    </li>`).join('');
+}
+function tekenFacetten(){
+  const basis = A.filter(inCat);
+  $('#facetten').innerHTML = FACETS.map(f => {
+    let waarden = [...new Set(basis.flatMap(f.w))];
+    if (!waarden.length) return '';
+    waarden.sort((a,b) => f.volgorde ? f.volgorde.indexOf(a) - f.volgorde.indexOf(b) : a.localeCompare(b));
+    const opties = waarden.map(v => {
+      const n = basis.filter(x => past(x, f.id) && f.w(x).includes(v)).length;
+      const aan = sel[f.id].has(v);
+      return `<label class="optie${n || aan ? '' : ' nul'}"><input type="checkbox" data-f="${f.id}" value="${v}" ${aan ? 'checked' : ''}>
+        ${f.bol ? `<i style="background:${KLEURBOL[v]}"></i>` : ''}<span>${v}${f.info && f.info[v] ? ` <em>(${f.info[v]})</em>` : ''}</span><small>${n}</small></label>`;
+    }).join('');
+    return `<details class="filtergroep" data-f="${f.id}" ${dicht.has(f.id) ? '' : 'open'}><summary>${f.titel}</summary><div class="opties">${opties}</div></details>`;
+  }).join('');
+}
+function kaartA(x, i){
+  const labels = [];
+  if (x.s) labels.push(`<span class="label sale">-${Math.round((1 - x.s/x.p)*100)}%</span>`);
+  if (x.nieuw) labels.push('<span class="label">Nieuw</span>');
+  if (x.st === 0) labels.push('<span class="label uit">Uitverkocht</span>');
+  else if (x.st <= 5) labels.push(`<span class="label op">Nog ${x.st} op voorraad</span>`);
+  const prijs = x.s ? `<span class="prijs korting"><del>${euro(x.p)}</del>${euro(x.s)}</span>` : `<span class="prijs">${euro(x.p)}</span>`;
+  const fotos = x.img ? `<img src="img/${x.img[0]}.jpg" alt="${x.n}" loading="lazy"><img src="img/${x.img[1]}.jpg" alt="" loading="lazy">`
+                      : `<img src="${icoon(x.icon[0], x.icon[1])}" alt="${x.n}">`;
+  const meta = [x.dikte, x.nd ? `naald ${mm(x.nd[0])}${x.nd[1] !== x.nd[0] ? '–' + mm(x.nd[1]) : ''} mm` : '', x.gr].filter(Boolean).join(' · ');
+  const kleuren = x.k ? `<div class="kleurkeuze">${x.k.map((c,j) => `<button class="${j===0?'gekozen':''}" style="--k:${c[0]}" data-naam="${c[1]}" aria-label="${c[1]}" title="${c[1]}"></button>`).join('')}</div><span class="kleurnaam">Kleur: ${x.k[0][1]}</span>` : '';
+  const keuzes = (x.keuze || []).map(([label, opts]) => `<select class="keuze" data-label="${label.toLowerCase()}" aria-label="${label}"><option value="">Kies ${label.toLowerCase()}</option>${opts.map(o => `<option>${o}</option>`).join('')}</select>`).join('');
+  return `<article class="kaart" data-a="${i}">
+    <div class="foto"><div class="labels">${labels.join('')}</div><button class="hart" aria-label="Op verlanglijst">♡</button>${fotos}</div>
+    <div class="info"><span class="merk">${x.m}</span><h3>${x.n}</h3>${meta ? `<span class="meta">${meta}</span>` : ''}${kleuren}${keuzes}
+      <div class="prijsrij">${prijs}<button class="mand" aria-label="In winkelmand" ${x.st===0?'disabled':''}>+</button></div></div>
+  </article>`;
+}
+function tekenShop(){
+  tekenCatnav(); tekenFacetten();
+  let lijst = A.map((x,i) => [x,i]).filter(([x]) => inCat(x) && past(x));
+  const s = {pop:(a,b) => b[0].pop - a[0].pop, nieuw:(a,b) => (b[0].nieuw||0) - (a[0].nieuw||0) || b[0].pop - a[0].pop,
+             op:(a,b) => prijsVan(a[0]) - prijsVan(b[0]), af:(a,b) => prijsVan(b[0]) - prijsVan(a[0])}[sorteer];
+  lijst.sort(s);
+  $('#shopTitel').textContent = catNaam();
+  $('#aantal').innerHTML = `<b>${lijst.length}</b> ${lijst.length === 1 ? 'product' : 'producten'}`;
+  const actief = FACETS.flatMap(f => [...sel[f.id]].map(v => `<button class="chip" data-f="${f.id}" data-v="${v}">${v}</button>`));
+  $('#chips').innerHTML = actief.length ? actief.join('') + '<button class="chip wis" data-wis="1">Wis alle filters</button>' : '';
+  const aantalFilters = FACETS.reduce((t,f) => t + sel[f.id].size, 0);
+  $('#filterknop').textContent = aantalFilters ? `Filters (${aantalFilters})` : 'Filters';
+  $('#shopgrid').innerHTML = lijst.length ? lijst.map(([x,i]) => kaartA(x,i)).join('') : '<p class="leeg">Geen producten met deze filters – haal een filter weg.</p>';
+}
+function wisFilters(){ FACETS.forEach(f => sel[f.id].clear()); }
+function openCat(c, s){ cat = c; sub = s || null; wisFilters(); tekenShop(); $('#assortiment').scrollIntoView({behavior:'smooth'}); }
+
+$('#catnav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; sub = b.dataset.s || null; wisFilters(); tekenShop(); });
+$('#facetten').addEventListener('change', e => { const cb = e.target; if (!cb.dataset.f) return; const set = sel[cb.dataset.f]; cb.checked ? set.add(cb.value) : set.delete(cb.value); tekenShop(); });
+$('#facetten').addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.f) d.open ? dicht.delete(d.dataset.f) : dicht.add(d.dataset.f); }, true);
+$('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; if (c.dataset.wis) wisFilters(); else sel[c.dataset.f].delete(c.dataset.v); tekenShop(); });
+$('#sorteer').addEventListener('change', e => { sorteer = e.target.value; tekenShop(); });
+$('#filterknop').addEventListener('click', () => $('#zijbalk').classList.toggle('open'));
+
+/* Kleur kiezen, keuzes controleren, in winkelmand */
+$('#shopgrid').addEventListener('click', e => {
+  const k = e.target.closest('.kaart'); if (!k) return;
+  const x = A[k.dataset.a];
+  const kb = e.target.closest('.kleurkeuze button');
+  if (kb) { k.querySelectorAll('.kleurkeuze button').forEach(b => b.classList.toggle('gekozen', b === kb)); k.querySelector('.kleurnaam').textContent = 'Kleur: ' + kb.dataset.naam; return; }
+  if (e.target.closest('.hart')) {
+    const h = e.target.closest('.hart'); const aan = !h.classList.contains('aan');
+    h.classList.toggle('aan', aan); h.textContent = aan ? '♥' : '♡';
+    harten += aan ? 1 : -1; $('#hartTeller').textContent = harten; bump($('#hartTeller'));
+    if (aan) melding('Bewaard op je verlanglijst');
+    return;
+  }
+  const mk = e.target.closest('.mand'); if (!mk) return;
+  const leeg = [...k.querySelectorAll('.keuze')].find(s => !s.value);
+  k.querySelectorAll('.keuze').forEach(s => s.classList.toggle('fout', !s.value));
+  if (leeg) { melding(`Kies eerst een ${leeg.dataset.label}`); leeg.focus(); return; }
+  const gekozen = k.querySelector('.kleurkeuze .gekozen');
+  const extra = [gekozen ? gekozen.dataset.naam : '', ...[...k.querySelectorAll('.keuze')].map(s => s.value)].filter(Boolean).join(', ');
+  const a = mk.getBoundingClientRect(), d = $('#mandIcoon').getBoundingClientRect();
+  const bol = document.createElement('div'); bol.className = 'vlieg';
+  bol.style.setProperty('--k', gekozen ? gekozen.style.getPropertyValue('--k') : '#24086B');
+  bol.style.left = a.left + 5 + 'px'; bol.style.top = a.top + 5 + 'px';
+  document.body.appendChild(bol);
+  requestAnimationFrame(() => { bol.style.transform = `translate(${d.left-a.left}px,${d.top-a.top}px) scale(.4)`; bol.style.opacity = '.3'; });
+  setTimeout(() => { bol.remove(); mand++; $('#mandTeller').textContent = mand; bump($('#mandTeller')); }, 800);
+  melding(`${x.n}${extra ? ' (' + extra + ')' : ''} zit in je winkelmand`);
+});
+
+tekenShop();
+toon();
+</script>
+</body>
+</html>
